@@ -8,9 +8,7 @@
 
   <!-- Primary SEO -->
   <title>Julfikar Rayim | Developer & Digital Builder</title>
-
   <meta name="description" content="Explore Julfikar Rayim's personal portfolio featuring web development, AI projects, digital products, technical skills and creative work.">
-
   <meta name="author" content="Julfikar Rayim">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#080909">
@@ -38,10 +36,18 @@
   <meta name="twitter:image" content="https://julfikar-rayim.github.io/julfikar-hero-original.webp">
   <meta name="twitter:image:alt" content="Julfikar Rayim Portfolio">
 
-  <!-- Performance -->
+  <!-- Performance: Connection Hints -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+  <!-- Preload Main Hero Image -->
+  <link
+    rel="preload"
+    as="image"
+    href="./julfikar-hero-original.webp"
+    fetchpriority="high"
+  >
 
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Allura&display=swap" rel="stylesheet">
@@ -77,7 +83,7 @@
 <header class="topbar">
 
   <a class="brand" href="#home" aria-label="Julfikar Rayim home">
-    <img class="brand-logo" src="jr-monogram.svg" alt="">
+    <img class="brand-logo" src="./jr-monogram.svg" alt="" width="68" height="46">
     <span class="brand-name">JULFIKAR <b>RAYIM</b></span>
   </a>
 
@@ -113,8 +119,10 @@
   <div class="hero-photo-wrap">
     <img
       class="hero-photo"
-      src="julfikar-hero-original.webp"
+      src="./julfikar-hero-original.webp"
       alt="Julfikar Rayim — personal portfolio portrait"
+      width="900"
+      height="1200"
       fetchpriority="high"
       decoding="async"
     >
@@ -188,8 +196,10 @@
 
     <div class="about-photo-frame">
       <img
-        src="julfikar-about-original.webp"
+        src="./julfikar-about-original.webp"
         alt="Julfikar Rayim seated at a table"
+        width="900"
+        height="1200"
         loading="lazy"
         decoding="async"
       >
@@ -277,8 +287,10 @@
     <article class="project-card" data-category="platform">
 
       <img
-        src="edunexa-ui.jpg"
+        src="./edunexa-ui.jpg"
         alt="EduNexa student and coaching management dashboard concept"
+        width="1200"
+        height="675"
         loading="lazy"
         decoding="async"
       >
@@ -295,8 +307,10 @@
     <article class="project-card" data-category="concept">
 
       <img
-        src="nexora-ui.jpg"
+        src="./nexora-ui.jpg"
         alt="NEXORA AI automation and SaaS dashboard concept"
+        width="1200"
+        height="675"
         loading="lazy"
         decoding="async"
       >
@@ -313,8 +327,10 @@
     <article class="project-card" data-category="web">
 
       <img
-        src="pocketpilot-ui.jpg"
+        src="./pocketpilot-ui.jpg"
         alt="PocketPilot personal money tracking dashboard concept"
+        width="1200"
+        height="675"
         loading="lazy"
         decoding="async"
       >
@@ -331,8 +347,10 @@
     <article class="project-card" data-category="web">
 
       <img
-        src="movieverse-ui.jpg"
+        src="./movieverse-ui.jpg"
         alt="MovieVerse movie discovery platform interface concept"
+        width="1200"
+        height="675"
         loading="lazy"
         decoding="async"
       >
@@ -349,8 +367,10 @@
     <article class="project-card" data-category="platform">
 
       <img
-        src="studyverse-ui.jpg"
+        src="./studyverse-ui.jpg"
         alt="StudyVerse student companion application interface concept"
+        width="1200"
+        height="675"
         loading="lazy"
         decoding="async"
       >
@@ -367,8 +387,10 @@
     <article class="project-card" data-category="concept">
 
       <img
-        src="autoreply-ui.jpg"
+        src="./autoreply-ui.jpg"
         alt="Smart Auto-Reply messaging assistant interface concept"
+        width="1200"
+        height="675"
         loading="lazy"
         decoding="async"
       >
@@ -628,8 +650,10 @@
   <div class="note-card">
 
     <img
-      src="edunexa-ui.jpg"
+      src="./edunexa-ui.jpg"
       alt="EduNexa student management platform dashboard preview"
+      width="1200"
+      height="675"
       loading="lazy"
       decoding="async"
     >
@@ -646,8 +670,10 @@
   <div class="note-card">
 
     <img
-      src="nexora-ui.jpg"
+      src="./nexora-ui.jpg"
       alt="NEXORA AI automation platform dashboard preview"
+      width="1200"
+      height="675"
       loading="lazy"
       decoding="async"
     >
@@ -722,7 +748,7 @@
     </button>
 
     <p id="formHint" class="form-hint" aria-live="polite">
-      Contact form requires a recipient email configured in script.js.
+      Contact form opens your email app with a prepared message.
     </p>
 
   </form>
@@ -771,7 +797,15 @@
       <i class="fa-solid fa-xmark"></i>
     </button>
 
-    <img id="modalImage" src="" alt="" loading="lazy" decoding="async">
+    <img
+      id="modalImage"
+      src=""
+      alt=""
+      width="1200"
+      height="675"
+      loading="lazy"
+      decoding="async"
+    >
 
     <div class="modal-content">
 

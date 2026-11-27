@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 
@@ -19,7 +20,7 @@
   <!-- Website Icon -->
   <link rel="icon" type="image/svg+xml" href="./jr-monogram.svg">
 
-  <!-- Open Graph / Facebook / Social Sharing -->
+  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Julfikar Rayim Portfolio">
@@ -30,14 +31,14 @@
   <meta property="og:image:alt" content="Julfikar Rayim - Personal Portfolio">
   <meta property="og:image:type" content="image/webp">
 
-  <!-- Twitter / X Card -->
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Julfikar Rayim | Developer Portfolio">
   <meta name="twitter:description" content="Explore my projects, skills, digital products and development journey.">
   <meta name="twitter:image" content="https://julfikar-rayim.github.io/julfikar-hero-original.webp">
   <meta name="twitter:image:alt" content="Julfikar Rayim Portfolio">
 
-  <!-- Performance Optimization -->
+  <!-- Performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -68,28 +69,31 @@
   </script>
 </head>
 
-
 <body>
 
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
+<!-- HEADER -->
 <header class="topbar">
+
   <a class="brand" href="#home" aria-label="Julfikar Rayim home">
     <img class="brand-logo" src="jr-monogram.svg" alt="">
     <span class="brand-name">JULFIKAR <b>RAYIM</b></span>
   </a>
 
   <div class="top-actions">
-    <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">
+
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle theme">
       <i class="fa-solid fa-moon"></i>
     </button>
 
-    <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+    <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">
       <i class="fa-solid fa-bars"></i>
     </button>
+
   </div>
 
-  <nav class="nav" id="nav">
+  <nav class="nav" id="nav" aria-label="Main navigation">
     <a href="#about">About</a>
     <a href="#projects">Projects</a>
     <a href="#skills">Skills</a>
@@ -98,19 +102,28 @@
     <a href="#blog">Notes</a>
     <a href="#contact">Contact</a>
   </nav>
+
 </header>
 
 <main>
 
 <!-- HERO -->
 <section class="hero section" id="home">
+
   <div class="hero-photo-wrap">
-    <img class="hero-photo" src="julfikar-hero-original.webp" alt="Julfikar Rayim in a black shirt, holding a phone in front of his face" fetchpriority="high">
+    <img
+      class="hero-photo"
+      src="julfikar-hero-original.webp"
+      alt="Julfikar Rayim — personal portfolio portrait"
+      fetchpriority="high"
+      decoding="async"
+    >
   </div>
 
   <div class="hero-shade"></div>
 
   <div class="hero-copy">
+
     <span class="eyebrow">
       <span class="eyebrow-dot"></span> Hello, I'm
     </span>
@@ -127,6 +140,7 @@
     </p>
 
     <div class="socials">
+
       <a href="https://github.com/julfikar-rayim" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <i class="fa-brands fa-github"></i>
       </a>
@@ -138,6 +152,7 @@
       <a href="#contact" aria-label="Contact">
         <i class="fa-regular fa-envelope"></i>
       </a>
+
     </div>
 
     <a class="btn btn-gold" href="#projects">
@@ -147,28 +162,41 @@
     <a class="scroll-hint" href="#about">
       <i class="fa-solid fa-computer-mouse"></i> Scroll Down
     </a>
+
   </div>
 
   <div class="hero-ornament"></div>
+
 </section>
 
 <!-- ABOUT -->
 <section class="section about-section" id="about">
+
   <div class="section-head">
+
     <span class="eyebrow">
       <i class="fa-solid fa-hand-sparkles"></i> About Me
     </span>
 
     <h2>Let's Know<br>About <em>Me</em></h2>
+
     <p class="section-sub">A little introduction</p>
+
   </div>
 
   <div class="about-layout">
+
     <div class="about-photo-frame">
-      <img src="julfikar-about-original.webp" alt="Julfikar Rayim seated at a table" loading="lazy">
+      <img
+        src="julfikar-about-original.webp"
+        alt="Julfikar Rayim seated at a table"
+        loading="lazy"
+        decoding="async"
+      >
     </div>
 
     <div class="about-copy">
+
       <p>
         I'm Julfikar Rayim, a Bangladesh-based learner and digital builder.
         I enjoy shaping practical ideas into useful web experiences and exploring how technology can solve everyday problems.
@@ -179,10 +207,13 @@
       </p>
 
       <div class="signature">Julfikar Rayim</div>
+
     </div>
+
   </div>
 
   <div class="info-list">
+
     <div>
       <i class="fa-solid fa-user"></i>
       <span><b>Name</b>Julfikar Rayim</span>
@@ -208,91 +239,147 @@
         Learning & building <i class="status-dot"></i>
       </span>
     </div>
+
   </div>
 
   <a class="btn btn-outline" href="#projects">
     Explore Projects <i class="fa-solid fa-arrow-down"></i>
   </a>
+
 </section>
 
 <!-- PROJECTS -->
 <section class="section projects-section" id="projects">
+
   <div class="section-head">
+
     <span class="eyebrow">
       <i class="fa-solid fa-layer-group"></i> My Projects
     </span>
 
     <h2>Featured<br><em>Projects</em></h2>
+
     <p class="section-sub">Selected concepts and builds</p>
+
   </div>
 
   <div class="filters" role="group" aria-label="Filter projects">
-    <button class="filter active" data-filter="all">All</button>
-    <button class="filter" data-filter="web">Web</button>
-    <button class="filter" data-filter="platform">Platforms</button>
-    <button class="filter" data-filter="concept">Concepts</button>
+
+    <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" type="button" data-filter="web" aria-pressed="false">Web</button>
+    <button class="filter" type="button" data-filter="platform" aria-pressed="false">Platforms</button>
+    <button class="filter" type="button" data-filter="concept" aria-pressed="false">Concepts</button>
+
   </div>
 
   <div class="project-grid">
 
     <article class="project-card" data-category="platform">
-      <img src="edunexa-ui.jpg" alt="EduNexa student management dashboard UI concept" loading="lazy">
+
+      <img
+        src="edunexa-ui.jpg"
+        alt="EduNexa student and coaching management dashboard concept"
+        loading="lazy"
+        decoding="async"
+      >
+
       <div class="project-body">
         <span class="status in-progress">In Progress / Planning</span>
         <h3>EduNexa</h3>
         <p>Student & Coaching Management Platform</p>
         <a href="#" class="project-open">View Details <i class="fa-solid fa-arrow-right"></i></a>
       </div>
+
     </article>
 
     <article class="project-card" data-category="concept">
-      <img src="nexora-ui.jpg" alt="NEXORA AI automation dashboard UI concept" loading="lazy">
+
+      <img
+        src="nexora-ui.jpg"
+        alt="NEXORA AI automation and SaaS dashboard concept"
+        loading="lazy"
+        decoding="async"
+      >
+
       <div class="project-body">
         <span class="status planning">Planning</span>
         <h3>NEXORA AI</h3>
         <p>AI Automation & SaaS Platform</p>
         <a href="#" class="project-open">View Details <i class="fa-solid fa-arrow-right"></i></a>
       </div>
+
     </article>
 
     <article class="project-card" data-category="web">
-      <img src="pocketpilot-ui.jpg" alt="PocketPilot personal finance dashboard UI concept" loading="lazy">
+
+      <img
+        src="pocketpilot-ui.jpg"
+        alt="PocketPilot personal money tracking dashboard concept"
+        loading="lazy"
+        decoding="async"
+      >
+
       <div class="project-body">
         <span class="status concept">Concept</span>
         <h3>PocketPilot</h3>
         <p>Personal Money Tracker · BDT</p>
         <a href="#" class="project-open">View Details <i class="fa-solid fa-arrow-right"></i></a>
       </div>
+
     </article>
 
     <article class="project-card" data-category="web">
-      <img src="movieverse-ui.jpg" alt="MovieVerse streaming platform UI concept" loading="lazy">
+
+      <img
+        src="movieverse-ui.jpg"
+        alt="MovieVerse movie discovery platform interface concept"
+        loading="lazy"
+        decoding="async"
+      >
+
       <div class="project-body">
         <span class="status concept">Concept</span>
         <h3>MovieVerse</h3>
         <p>Movie Discovery & Streaming Platform</p>
         <a href="#" class="project-open">View Details <i class="fa-solid fa-arrow-right"></i></a>
       </div>
+
     </article>
 
     <article class="project-card" data-category="platform">
-      <img src="studyverse-ui.jpg" alt="StudyVerse student companion UI concept" loading="lazy">
+
+      <img
+        src="studyverse-ui.jpg"
+        alt="StudyVerse student companion application interface concept"
+        loading="lazy"
+        decoding="async"
+      >
+
       <div class="project-body">
         <span class="status concept">Concept</span>
         <h3>StudyVerse</h3>
         <p>Smart Student Companion</p>
         <a href="#" class="project-open">View Details <i class="fa-solid fa-arrow-right"></i></a>
       </div>
+
     </article>
 
     <article class="project-card" data-category="concept">
-      <img src="autoreply-ui.jpg" alt="Smart Auto-Reply assistant UI concept" loading="lazy">
+
+      <img
+        src="autoreply-ui.jpg"
+        alt="Smart Auto-Reply messaging assistant interface concept"
+        loading="lazy"
+        decoding="async"
+      >
+
       <div class="project-body">
         <span class="status concept">Research / Concept</span>
         <h3>Smart Auto-Reply</h3>
         <p>Cross-platform messaging assistant concept</p>
         <a href="#" class="project-open">View Details <i class="fa-solid fa-arrow-right"></i></a>
       </div>
+
     </article>
 
   </div>
@@ -300,17 +387,22 @@
   <p class="project-note">
     Project visuals are UI concepts for portfolio presentation; project status is shown honestly.
   </p>
+
 </section>
 
 <!-- SKILLS -->
 <section class="section skills-section" id="skills">
+
   <div class="section-head">
+
     <span class="eyebrow">
       <i class="fa-solid fa-code"></i> My Skills
     </span>
 
     <h2>My Skills &<br><em>Tools</em></h2>
+
     <p class="section-sub">Technologies I work and learn with</p>
+
   </div>
 
   <div class="skill-grid">
@@ -378,23 +470,33 @@
   </div>
 
   <div class="skill-summary">
-    <div class="skill-ring"><span>Learning</span></div>
+
+    <div class="skill-ring">
+      <span>Learning</span>
+    </div>
+
     <div>
       <b>Always improving</b>
       <p>Building practical experience one project at a time.</p>
     </div>
+
   </div>
+
 </section>
 
 <!-- SERVICES -->
 <section class="section services-section" id="services">
+
   <div class="section-head">
+
     <span class="eyebrow">
       <i class="fa-solid fa-wand-magic-sparkles"></i> My Services
     </span>
 
     <h2>What I<br><em>Explore</em></h2>
+
     <p class="section-sub">Areas I enjoy working on</p>
+
   </div>
 
   <div class="service-list">
@@ -449,17 +551,22 @@
   <a class="btn btn-gold" href="#contact">
     Let's Connect <i class="fa-solid fa-arrow-right"></i>
   </a>
+
 </section>
 
 <!-- JOURNEY -->
 <section class="section journey-section" id="journey">
+
   <div class="section-head">
+
     <span class="eyebrow">
       <i class="fa-solid fa-route"></i> My Journey
     </span>
 
     <h2>Learning &<br><em>Building</em></h2>
+
     <p class="section-sub">A journey of curiosity and growth</p>
+
   </div>
 
   <div class="timeline">
@@ -491,55 +598,84 @@
   </div>
 
   <div class="journey-footer">
+
     <i class="fa-solid fa-graduation-cap"></i>
+
     <div>
       <b>Education</b>
       <p>Continuing my studies in Bangladesh</p>
     </div>
+
   </div>
+
 </section>
 
 <!-- NOTES -->
 <section class="section blog-section" id="blog">
+
   <div class="section-head">
+
     <span class="eyebrow">
       <i class="fa-regular fa-pen-to-square"></i> Notes & Ideas
     </span>
 
     <h2>Latest Notes<br><em>& Ideas</em></h2>
+
     <p class="section-sub">Things I'm learning and exploring</p>
+
   </div>
 
   <div class="note-card">
-    <img src="edunexa-ui.jpg" alt="Education management dashboard preview" loading="lazy">
+
+    <img
+      src="edunexa-ui.jpg"
+      alt="EduNexa student management platform dashboard preview"
+      loading="lazy"
+      decoding="async"
+    >
+
     <div>
       <span class="note-label">Build note</span>
       <h3>Designing a student management experience</h3>
       <p>Thoughts on organizing student, class and guardian workflows.</p>
       <a href="#projects">Explore EduNexa <i class="fa-solid fa-arrow-right"></i></a>
     </div>
+
   </div>
 
   <div class="note-card">
-    <img src="nexora-ui.jpg" alt="AI automation dashboard preview" loading="lazy">
+
+    <img
+      src="nexora-ui.jpg"
+      alt="NEXORA AI automation platform dashboard preview"
+      loading="lazy"
+      decoding="async"
+    >
+
     <div>
       <span class="note-label">Project idea</span>
       <h3>Exploring AI automation workflows</h3>
       <p>Planning how useful assistants could connect channels and tasks.</p>
       <a href="#projects">Explore NEXORA AI <i class="fa-solid fa-arrow-right"></i></a>
     </div>
+
   </div>
+
 </section>
 
 <!-- CONTACT -->
 <section class="section contact-section" id="contact">
+
   <div class="section-head">
+
     <span class="eyebrow">
       <i class="fa-solid fa-paper-plane"></i> Get In Touch
     </span>
 
     <h2>Contact <em>Me</em></h2>
+
     <p class="section-sub">Have an idea or want to connect? Let's talk.</p>
+
   </div>
 
   <div class="contact-info">
@@ -573,10 +709,10 @@
   <form id="contactForm" class="contact-form">
 
     <label class="sr-only" for="name">Your name</label>
-    <input id="name" name="name" placeholder="Your Name" required>
+    <input id="name" name="name" type="text" autocomplete="name" placeholder="Your Name" required>
 
     <label class="sr-only" for="email">Your email</label>
-    <input id="email" name="email" type="email" placeholder="Your Email" required>
+    <input id="email" name="email" type="email" autocomplete="email" placeholder="Your Email" required>
 
     <label class="sr-only" for="message">Your message</label>
     <textarea id="message" name="message" placeholder="Your Message" rows="4" required></textarea>
@@ -585,62 +721,78 @@
       Send Message <i class="fa-solid fa-arrow-right"></i>
     </button>
 
-    <p id="formHint" class="form-hint">
+    <p id="formHint" class="form-hint" aria-live="polite">
       Contact form requires a recipient email configured in script.js.
     </p>
 
   </form>
 
   <div class="footer-socials">
-    <a href="https://github.com/julfikar-rayim" aria-label="GitHub">
+
+    <a href="https://github.com/julfikar-rayim" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
       <i class="fa-brands fa-github"></i>
     </a>
 
-    <a href="https://www.instagram.com/julfikar_rayim/" aria-label="Instagram">
+    <a href="https://www.instagram.com/julfikar_rayim/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
       <i class="fa-brands fa-instagram"></i>
     </a>
+
   </div>
 
   <footer>
     © <span id="year"></span> Julfikar Rayim. All rights reserved.
-    <i class="fa-solid fa-heart"></i>
+    <i class="fa-solid fa-heart" aria-hidden="true"></i>
   </footer>
+
 </section>
 
 </main>
 
 <!-- BACK TO TOP -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top">
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
   <i class="fa-solid fa-arrow-up"></i>
 </button>
 
 <!-- PROJECT MODAL -->
-<div class="project-modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div
+  class="project-modal"
+  id="projectModal"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+>
 
   <div class="modal-backdrop" data-modal-close></div>
 
   <div class="modal-panel">
 
-    <button class="modal-close" id="modalClose" aria-label="Close project details">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">
       <i class="fa-solid fa-xmark"></i>
     </button>
 
-    <img id="modalImage" src="" alt="">
+    <img id="modalImage" src="" alt="" loading="lazy" decoding="async">
 
     <div class="modal-content">
+
       <span class="status" id="modalStatus"></span>
+
       <h2 id="modalTitle"></h2>
+
       <p id="modalDescription"></p>
 
       <a class="btn btn-gold" href="#contact" id="modalContact">
         Discuss this project <i class="fa-solid fa-arrow-right"></i>
       </a>
+
     </div>
 
   </div>
+
 </div>
 
-<script src="./script.js"></script>
+<!-- Main JavaScript -->
+<script src="./script.js" defer></script>
 
 </body>
 </html>

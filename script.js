@@ -1,6 +1,6 @@
 
 // ==========================================
-// JULFIKAR RAYIM — PORTFOLIO INTERACTIONS
+// JULFIKAR RAYIM — OPTIMIZED PORTFOLIO
 // Mobile-first, accessible and performance-aware
 // ==========================================
 
@@ -11,6 +11,7 @@
 
 const menuToggle = document.getElementById('menuToggle');
 const nav = document.getElementById('nav');
+const menuIcon = menuToggle?.querySelector('i');
 
 function closeNavigation() {
   nav?.classList.remove('open');
@@ -18,8 +19,8 @@ function closeNavigation() {
   menuToggle?.setAttribute('aria-expanded', 'false');
   menuToggle?.setAttribute('aria-label', 'Open navigation');
 
-  if (menuToggle) {
-    menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  if (menuIcon) {
+    menuIcon.className = 'fa-solid fa-bars';
   }
 }
 
@@ -34,9 +35,11 @@ menuToggle?.addEventListener('click', () => {
     open ? 'Close navigation' : 'Open navigation'
   );
 
-  menuToggle.innerHTML = open
-    ? '<i class="fa-solid fa-xmark"></i>'
-    : '<i class="fa-solid fa-bars"></i>';
+  if (menuIcon) {
+    menuIcon.className = open
+      ? 'fa-solid fa-xmark'
+      : 'fa-solid fa-bars';
+  }
 });
 
 nav?.querySelectorAll('a').forEach(link => {
@@ -49,11 +52,12 @@ nav?.querySelectorAll('a').forEach(link => {
 // ------------------------------------------
 
 const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle?.querySelector('i');
 
 function getSavedTheme() {
   try {
     return localStorage.getItem('jr-theme');
-  } catch (error) {
+  } catch {
     return null;
   }
 }
@@ -61,32 +65,30 @@ function getSavedTheme() {
 function saveTheme(theme) {
   try {
     localStorage.setItem('jr-theme', theme);
-  } catch (error) {
-    // Theme still works for the current page.
+  } catch {
+    // Theme remains active for this page session.
   }
 }
 
-const savedTheme = getSavedTheme();
-
-if (savedTheme === 'light') {
-  document.body.classList.add('light');
-}
-
 function updateThemeIcon() {
-  const icon = document.querySelector('#themeToggle i');
+  const isLight = document.body.classList.contains('light');
 
-  if (!icon) return;
-
-  icon.className = document.body.classList.contains('light')
-    ? 'fa-solid fa-sun'
-    : 'fa-solid fa-moon';
+  if (themeIcon) {
+    themeIcon.className = isLight
+      ? 'fa-solid fa-sun'
+      : 'fa-solid fa-moon';
+  }
 
   themeToggle?.setAttribute(
     'aria-label',
-    document.body.classList.contains('light')
+    isLight
       ? 'Switch to dark theme'
       : 'Switch to light theme'
   );
+}
+
+if (getSavedTheme() === 'light') {
+  document.body.classList.add('light');
 }
 
 updateThemeIcon();
@@ -94,11 +96,12 @@ updateThemeIcon();
 themeToggle?.addEventListener('click', () => {
   document.body.classList.toggle('light');
 
-  const theme = document.body.classList.contains('light')
-    ? 'light'
-    : 'dark';
+  saveTheme(
+    document.body.classList.contains('light')
+      ? 'light'
+      : 'dark'
+  );
 
-  saveTheme(theme);
   updateThemeIcon();
 });
 
@@ -133,7 +136,7 @@ filterButtons.forEach(button => {
 
 
 // ------------------------------------------
-// 4. REDUCED MOTION SUPPORT
+// 4. REDUCED MOTION
 // ------------------------------------------
 
 const reduceMotion = window.matchMedia(
@@ -142,7 +145,7 @@ const reduceMotion = window.matchMedia(
 
 
 // ------------------------------------------
-// 5. SCROLL REVEAL ANIMATION
+// 5. SCROLL REVEAL
 // ------------------------------------------
 
 const revealTargets = document.querySelectorAll(
@@ -152,115 +155,96 @@ const revealTargets = document.querySelectorAll(
   '.contact-info, .contact-form'
 );
 
-revealTargets.forEach((element, index) => {
-  element.classList.add('reveal');
+if (revealTargets.length) {
+  if (!reduceMotion && 'IntersectionObserver' in window) {
 
-  element.style.setProperty(
-    '--reveal-delay',
-    `${(index % 4) * 75}ms`
-  );
-});
+    revealTargets.forEach((element, index) => {
+      element.classList.add('reveal');
 
-if (
-  !reduceMotion &&
-  'IntersectionObserver' in window
-) {
-  const revealObserver = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
+      element.style.setProperty(
+        '--reveal-delay',
+        `${(index % 4) * 75}ms`
+      );
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
           entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.12,
-      rootMargin: '0px 0px -35px 0px'
-    }
-  );
+          observer.unobserve(entry.target);
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -35px 0px'
+      }
+    );
 
-  revealTargets.forEach(element => {
-    revealObserver.observe(element);
-  });
+    revealTargets.forEach(element => {
+      revealObserver.observe(element);
+    });
 
-} else {
-  revealTargets.forEach(element => {
-    element.classList.add('is-visible');
-  });
+  } else {
+    revealTargets.forEach(element => {
+      element.classList.add('is-visible');
+    });
+  }
 }
 
 
 // ------------------------------------------
-// 6. SCROLL PROGRESS + ACTIVE NAVIGATION
+// 6. SCROLL PROGRESS + BACK TO TOP
 // ------------------------------------------
 
 const progress = document.getElementById('scrollProgress');
 const backTop = document.getElementById('backToTop');
 
-const navLinks = [
-  ...document.querySelectorAll('.nav a')
-];
+let scrollScheduled = false;
 
-const sections = [
-  ...document.querySelectorAll('main section[id]')
-];
+function updateScrollUI() {
+  // Read layout values together before changing styles.
+  const scrollY = window.scrollY;
+  const viewportHeight = window.innerHeight;
+  const documentHeight = document.documentElement.scrollHeight;
 
-let scrollTick = false;
+  const maxScroll = documentHeight - viewportHeight;
+
+  const percentage = maxScroll > 0
+    ? Math.min(100, Math.max(0, (scrollY / maxScroll) * 100))
+    : 0;
+
+  // Write updates after the measurements.
+  if (progress) {
+    progress.style.width = `${percentage}%`;
+  }
+
+  backTop?.classList.toggle(
+    'visible',
+    scrollY > 520
+  );
+
+  scrollScheduled = false;
+}
 
 function onScroll() {
-  if (scrollTick) return;
+  if (scrollScheduled) return;
 
-  scrollTick = true;
+  scrollScheduled = true;
 
-  requestAnimationFrame(() => {
-    const maxScroll =
-      document.documentElement.scrollHeight -
-      window.innerHeight;
-
-    const percentage = maxScroll > 0
-      ? (window.scrollY / maxScroll) * 100
-      : 0;
-
-    if (progress) {
-      progress.style.width = `${percentage}%`;
-    }
-
-    backTop?.classList.toggle(
-      'visible',
-      window.scrollY > 520
-    );
-
-    let currentSection = '';
-
-    sections.forEach(section => {
-      if (window.scrollY >= section.offsetTop - 150) {
-        currentSection = section.id;
-      }
-    });
-
-    navLinks.forEach(link => {
-      const active =
-        link.getAttribute('href') === `#${currentSection}`;
-
-      link.classList.toggle('active', active);
-
-      if (active) {
-        link.setAttribute('aria-current', 'location');
-      } else {
-        link.removeAttribute('aria-current');
-      }
-    });
-
-    scrollTick = false;
-  });
+  requestAnimationFrame(updateScrollUI);
 }
 
 window.addEventListener('scroll', onScroll, {
   passive: true
 });
 
-onScroll();
+window.addEventListener('resize', onScroll, {
+  passive: true
+});
+
+updateScrollUI();
 
 backTop?.addEventListener('click', () => {
   window.scrollTo({
@@ -271,7 +255,52 @@ backTop?.addEventListener('click', () => {
 
 
 // ------------------------------------------
-// 7. AUTOMATIC FOOTER YEAR
+// 7. ACTIVE NAVIGATION
+// IntersectionObserver avoids repeated offsetTop reads.
+// ------------------------------------------
+
+const navLinks = document.querySelectorAll('.nav a');
+const sections = document.querySelectorAll('main section[id]');
+
+function setActiveNavigation(sectionId) {
+  navLinks.forEach(link => {
+    const active = link.getAttribute('href') === `#${sectionId}`;
+
+    link.classList.toggle('active', active);
+
+    if (active) {
+      link.setAttribute('aria-current', 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+}
+
+if ('IntersectionObserver' in window && sections.length) {
+  const navObserver = new IntersectionObserver(
+    entries => {
+      const visibleSections = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+      if (visibleSections.length) {
+        setActiveNavigation(visibleSections[0].target.id);
+      }
+    },
+    {
+      rootMargin: '-15% 0px -65% 0px',
+      threshold: [0, 0.1, 0.25, 0.5]
+    }
+  );
+
+  sections.forEach(section => {
+    navObserver.observe(section);
+  });
+}
+
+
+// ------------------------------------------
+// 8. AUTOMATIC FOOTER YEAR
 // ------------------------------------------
 
 const yearElement = document.getElementById('year');
@@ -282,7 +311,7 @@ if (yearElement) {
 
 
 // ------------------------------------------
-// 8. PROJECT MODAL
+// 9. PROJECT MODAL
 // ------------------------------------------
 
 const modal = document.getElementById('projectModal');
@@ -317,15 +346,11 @@ const projectDescriptions = {
     'A research-stage concept for organizing and assisting replies across messaging platforms.'
 };
 
-
 function openProjectModal(card) {
   if (!modal || !card) return;
 
   const image = card.querySelector('img');
-
-  const title =
-    card.querySelector('h3')?.textContent.trim() || 'Project';
-
+  const title = card.querySelector('h3')?.textContent.trim() || 'Project';
   const status = card.querySelector('.status');
 
   lastFocusedElement = document.activeElement;
@@ -341,11 +366,8 @@ function openProjectModal(card) {
   }
 
   if (modalStatus) {
-    modalStatus.textContent =
-      status?.textContent || 'Project';
-
-    modalStatus.className =
-      status?.className || 'status';
+    modalStatus.textContent = status?.textContent || 'Project';
+    modalStatus.className = status?.className || 'status';
   }
 
   if (modalDescription) {
@@ -361,7 +383,6 @@ function openProjectModal(card) {
 
   modalClose?.focus();
 }
-
 
 function closeProjectModal() {
   if (!modal || !modal.classList.contains('open')) return;
@@ -385,45 +406,31 @@ function closeProjectModal() {
 }
 
 
-// Open modal from project cards.
+// Project open buttons.
 
 document.querySelectorAll('.project-open').forEach(link => {
   link.addEventListener('click', event => {
     event.preventDefault();
 
-    const card = link.closest('.project-card');
-
-    openProjectModal(card);
+    openProjectModal(link.closest('.project-card'));
   });
 });
 
 
-// Close modal button.
+// Modal close controls.
 
-modalClose?.addEventListener(
-  'click',
-  closeProjectModal
-);
-
-
-// Close by clicking backdrop.
+modalClose?.addEventListener('click', closeProjectModal);
 
 modal?.querySelectorAll('[data-modal-close]').forEach(element => {
   element.addEventListener('click', closeProjectModal);
 });
 
-
-// Close modal when clicking contact.
-
-modalContact?.addEventListener('click', () => {
-  closeProjectModal();
-});
+modalContact?.addEventListener('click', closeProjectModal);
 
 
-// Escape key + basic keyboard focus handling.
+// Keyboard controls.
 
 document.addEventListener('keydown', event => {
-
   if (event.key === 'Escape') {
     if (modal?.classList.contains('open')) {
       closeProjectModal();
@@ -442,7 +449,9 @@ document.addEventListener('keydown', event => {
 
   const focusableElements = [
     ...modal.querySelectorAll(
-      'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      'a[href], button:not([disabled]), input:not([disabled]), ' +
+      'textarea:not([disabled]), select:not([disabled]), ' +
+      '[tabindex]:not([tabindex="-1"])'
     )
   ].filter(element => element.offsetParent !== null);
 
@@ -454,7 +463,6 @@ document.addEventListener('keydown', event => {
   if (event.shiftKey && document.activeElement === first) {
     event.preventDefault();
     last.focus();
-
   } else if (
     !event.shiftKey &&
     document.activeElement === last
@@ -466,10 +474,8 @@ document.addEventListener('keydown', event => {
 
 
 // ------------------------------------------
-// 9. CONTACT FORM
+// 10. CONTACT FORM
 // ------------------------------------------
-
-// Portfolio contact recipient.
 
 const CONTACT_EMAIL = 'julfikarrayim@gmail.com';
 
@@ -500,17 +506,14 @@ contactForm?.addEventListener('submit', event => {
   );
 
   const body = encodeURIComponent(
-    `Name: ${name}\n` +
-    `Email: ${email}\n\n` +
-    `${message}`
+    `Name: ${name}\nEmail: ${email}\n\n${message}`
   );
 
   const mailtoURL =
     `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 
   if (formHint) {
-    formHint.textContent =
-      'Opening your email application...';
+    formHint.textContent = 'Opening your email application...';
   }
 
   window.location.href = mailtoURL;
@@ -518,45 +521,47 @@ contactForm?.addEventListener('submit', event => {
 
 
 // ------------------------------------------
-// 10. DESKTOP CARD TILT EFFECT
+// 11. DESKTOP CARD TILT
+// Cache element bounds instead of reading them
+// on every pointer movement.
 // ------------------------------------------
 
-if (
+const supportsTilt =
   !reduceMotion &&
   window.matchMedia(
     '(hover: hover) and (pointer: fine)'
-  ).matches
-) {
+  ).matches;
 
-  document.querySelectorAll(
-    '.skill, .project-card'
-  ).forEach(card => {
+if (supportsTilt) {
+  document.querySelectorAll('.skill, .project-card').forEach(card => {
+    let bounds = null;
+
+    card.addEventListener('pointerenter', () => {
+      bounds = card.getBoundingClientRect();
+    });
 
     card.addEventListener('pointermove', event => {
+      if (!bounds || !bounds.width || !bounds.height) return;
 
-      const rect = card.getBoundingClientRect();
-
-      if (!rect.width || !rect.height) return;
-
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
+      const x = (event.clientX - bounds.left) / bounds.width;
+      const y = (event.clientY - bounds.top) / bounds.height;
 
       const rotateY = (x - 0.5) * 8;
       const rotateX = (0.5 - y) * 7;
 
       card.style.transform =
-        `perspective(850px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
+        `perspective(850px) rotateX(${rotateX}deg) ` +
+        `rotateY(${rotateY}deg) translateY(-3px)`;
     });
 
     card.addEventListener('pointerleave', () => {
+      bounds = null;
       card.style.transform = '';
     });
-
   });
-
 }
 
 
 // ==========================================
-// END OF JULFIKAR RAYIM PORTFOLIO SCRIPT
+// END OF OPTIMIZED PORTFOLIO SCRIPT
 // ==========================================

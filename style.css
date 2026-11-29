@@ -1506,6 +1506,40 @@ body.modal-open {
     opacity: 1 !important;
   }
 }
+/* PERFORMANCE OPTIMIZATION */
+
+.hero-photo {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+.hero-copy > * {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+/* Reduce unnecessary rendering work */
+img {
+  height: auto;
+}
+
+.hero-photo {
+  height: 100%;
+}
+
+/* Reduce expensive visual effects on mobile */
+@media (max-width: 649px) {
+  .topbar {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .hero-ornament {
+    display: none;
+  }
+}
 
 /* ==========================================
    END OF OPTIMIZED PORTFOLIO CSS
